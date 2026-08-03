@@ -12,30 +12,53 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://evelynbrown-evelyn.github.io/evelyn-brown/" />
   <link rel="icon" type="image/jpeg" href="Evelynbrown.jpg" />
+  <meta name="theme-color" content="#0a0d12" />
+  <meta property="og:image" content="Evelynbrown.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Evelyn Brown — Author Growth Strategist",
+    "url": "https://evelynbrown-evelyn.github.io/evelyn-brown/",
+    "image": "https://evelynbrown-evelyn.github.io/evelyn-brown/Evelynbrown.jpg",
+    "description": "Data-driven book marketing that identifies discovery gaps, optimizes positioning, and connects books with readers actively searching for stories like them.",
+    "areaServed": "GB",
+    "founder": {
+      "@type": "Person",
+      "name": "Evelyn Brown",
+      "jobTitle": "Author Growth Strategist & Book Marketing Expert"
+    },
+    "sameAs": []
+  }
+  </script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Crimson+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-dark: #0c0c0c;
-      --bg-darker: #070707;
-      --bg-card: #141414;
-      --bg-card-hover: #1a1a1a;
-      --bg-elevated: #1e1e1e;
-      --gold: #d4af37;
-      --gold-light: #e8c252;
-      --gold-dark: #b8942e;
-      --gold-dim: rgba(212, 175, 55, 0.1);
-      --gold-glow: rgba(212, 175, 55, 0.4);
+      --bg-dark: #0a0d12;
+      --bg-darker: #05070a;
+      --bg-card: #11151c;
+      --bg-card-hover: #171c25;
+      --bg-elevated: #1b212b;
+      --gold: #cc9f4d;
+      --gold-light: #e8c66f;
+      --gold-dark: #a67f37;
+      --gold-dim: rgba(204, 159, 77, 0.1);
+      --gold-glow: rgba(204, 159, 77, 0.4);
+      --emerald: #3f7a68;
+      --emerald-light: #5a9c86;
+      --emerald-dim: rgba(63, 122, 104, 0.12);
       --cream: #f5f0e6;
       --cream-dark: #e8e0d0;
       --text-white: #ffffff;
       --text-light: #e5e5e5;
-      --text-muted: #999999;
-      --text-dim: #666666;
+      --text-muted: #96999f;
+      --text-dim: #666b73;
       --border-subtle: rgba(255, 255, 255, 0.06);
       --border-light: rgba(255, 255, 255, 0.1);
-      --border-gold: rgba(212, 175, 55, 0.3);
+      --border-gold: rgba(204, 159, 77, 0.3);
       --success: #4ade80;
       --error: #f87171;
       --font-body: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -45,10 +68,10 @@
       --radius-lg: 20px;
       --radius-xl: 28px;
       --radius-full: 9999px;
-      --shadow-sm: 0 2px 8px rgba(0,0,0,0.3);
-      --shadow-md: 0 8px 30px rgba(0,0,0,0.4);
-      --shadow-lg: 0 20px 60px rgba(0,0,0,0.5);
-      --shadow-gold: 0 10px 40px rgba(212, 175, 55, 0.25);
+      --shadow-sm: 0 2px 8px rgba(0,0,0,0.35);
+      --shadow-md: 0 8px 30px rgba(0,0,0,0.45);
+      --shadow-lg: 0 20px 60px rgba(0,0,0,0.55);
+      --shadow-gold: 0 10px 40px rgba(204, 159, 77, 0.25);
       --transition-fast: 0.15s ease;
       --transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
       --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
@@ -117,6 +140,59 @@
       color: var(--bg-dark);
     }
 
+    /* Accessibility: skip link */
+    .skip-link {
+      position: fixed;
+      top: -60px;
+      left: 1rem;
+      z-index: 100000;
+      background: var(--gold);
+      color: var(--bg-dark);
+      padding: 0.75rem 1.25rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: top 0.2s ease;
+    }
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    /* Floating sticky CTA */
+    .float-cta {
+      position: fixed;
+      right: 1.75rem;
+      bottom: 1.75rem;
+      z-index: 900;
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.4rem;
+      background: var(--gold);
+      color: var(--bg-dark);
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: var(--radius-full);
+      box-shadow: var(--shadow-gold);
+      opacity: 0;
+      transform: translateY(20px);
+      pointer-events: none;
+      transition: all var(--transition);
+    }
+    .float-cta.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .float-cta:hover {
+      background: var(--gold-light);
+      transform: translateY(-3px);
+    }
+    @media (max-width: 640px) {
+      .float-cta span.label { display: none; }
+      .float-cta { padding: 0.9rem; }
+    }
+
     /* Page Loader */
     .page-loader {
       position: fixed;
@@ -182,64 +258,77 @@
       pointer-events: none;
       overflow: hidden;
     }
-    .bg-gradient-orb {
+    /* Editorial "manuscript" pattern system — replaces the old orb/noise/grid set */
+    .bg-wash {
       position: absolute;
-      border-radius: 50%;
-      filter: blur(100px);
+      inset: 0;
+      background:
+        radial-gradient(1100px 600px at 12% -10%, rgba(204, 159, 77, 0.10), transparent 60%),
+        radial-gradient(900px 700px at 100% 10%, rgba(63, 122, 104, 0.08), transparent 55%),
+        radial-gradient(800px 800px at 50% 120%, rgba(204, 159, 77, 0.06), transparent 60%);
+      animation: washDrift 40s ease-in-out infinite;
+    }
+    .bg-dotgrid {
+      position: absolute;
+      inset: 0;
+      background-image: radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px);
+      background-size: 28px 28px;
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
+      opacity: 0.6;
+    }
+    .bg-rule-lines {
+      position: absolute;
+      inset: 0;
+      background-image: repeating-linear-gradient(
+        180deg,
+        rgba(255, 255, 255, 0.025) 0px,
+        rgba(255, 255, 255, 0.025) 1px,
+        transparent 1px,
+        transparent 42px
+      );
       opacity: 0.5;
     }
-    .bg-orb-1 {
-      width: 600px;
-      height: 600px;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.08), transparent 70%);
-      top: -200px;
-      left: -200px;
-      animation: floatOrb1 30s ease-in-out infinite;
-    }
-    .bg-orb-2 {
-      width: 500px;
-      height: 500px;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.05), transparent 70%);
-      bottom: -150px;
-      right: -150px;
-      animation: floatOrb2 25s ease-in-out infinite;
-    }
-    .bg-orb-3 {
-      width: 400px;
-      height: 400px;
-      background: radial-gradient(circle, rgba(245, 240, 230, 0.03), transparent 70%);
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-      animation: floatOrb3 20s ease-in-out infinite;
+    .bg-margin {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 6%;
+      width: 1px;
+      background: linear-gradient(180deg, transparent, rgba(204, 159, 77, 0.18) 15%, rgba(204, 159, 77, 0.18) 85%, transparent);
+      display: none;
     }
     .bg-noise {
       position: absolute;
       inset: 0;
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-      opacity: 0.03;
+      opacity: 0.025;
     }
-    .bg-lines {
+    .bg-corner-mark {
       position: absolute;
-      inset: 0;
-      background-image: 
-        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px);
-      background-size: 100px 100px;
+      width: 260px;
+      height: 260px;
+      opacity: 0.5;
+      pointer-events: none;
     }
-    @keyframes floatOrb1 {
+    .bg-corner-mark.tl {
+      top: 90px;
+      left: 0;
+      border-top: 1px solid rgba(204, 159, 77, 0.22);
+      border-left: 1px solid rgba(204, 159, 77, 0.22);
+    }
+    .bg-corner-mark.br {
+      bottom: 0;
+      right: 0;
+      border-bottom: 1px solid rgba(63, 122, 104, 0.25);
+      border-right: 1px solid rgba(63, 122, 104, 0.25);
+    }
+    @keyframes washDrift {
       0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(100px, 50px) scale(1.1); }
-      66% { transform: translate(-50px, 100px) scale(0.9); }
+      50% { transform: translate(-2%, 1.5%) scale(1.04); }
     }
-    @keyframes floatOrb2 {
-      0%, 100% { transform: translate(0, 0) scale(1); }
-      33% { transform: translate(-80px, -60px) scale(1.15); }
-      66% { transform: translate(60px, -30px) scale(0.95); }
-    }
-    @keyframes floatOrb3 {
-      0%, 100% { transform: translate(-50%, -50%) scale(1); }
-      50% { transform: translate(-50%, -50%) scale(1.2); }
+    @media (max-width: 900px) {
+      .bg-corner-mark { display: none; }
     }
 
     /* Container */
@@ -352,7 +441,7 @@
       transition: all var(--transition);
     }
     .navbar.scrolled {
-      background: rgba(12, 12, 12, 0.95);
+      background: rgba(10, 13, 18, 0.95);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border-bottom: 1px solid var(--border-subtle);
@@ -804,6 +893,32 @@
       font-size: 0.9rem;
       color: var(--text-dim);
       animation: fadeUp 1s ease both 0.35s;
+    }
+    .hero-credentials {
+      margin-top: 2.25rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--border-subtle);
+      animation: fadeUp 1s ease both 0.4s;
+    }
+    .hero-credentials-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      margin-bottom: 0.65rem;
+    }
+    .hero-credentials-list {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-display);
+      font-size: 1rem;
+      color: var(--text-muted);
+    }
+    .hero-credentials-list .sep {
+      color: var(--border-gold);
     }
     .hero-visual {
       position: relative;
@@ -1473,6 +1588,8 @@
   </style>
 </head>
 <body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
   <!-- Page Loader -->
   <div class="page-loader" id="pageLoader">
     <div class="loader-ring"></div>
@@ -1481,11 +1598,12 @@
 
   <!-- Background Effects -->
   <div class="bg-effects">
-    <div class="bg-gradient-orb bg-orb-1"></div>
-    <div class="bg-gradient-orb bg-orb-2"></div>
-    <div class="bg-gradient-orb bg-orb-3"></div>
+    <div class="bg-wash"></div>
+    <div class="bg-dotgrid"></div>
+    <div class="bg-rule-lines"></div>
+    <div class="bg-corner-mark tl"></div>
+    <div class="bg-corner-mark br"></div>
     <div class="bg-noise"></div>
-    <div class="bg-lines"></div>
   </div>
 
   <!-- Nav Overlay -->
@@ -1524,7 +1642,7 @@
     </div>
   </nav>
 
-  <main>
+  <main id="main-content">
     <!-- ========================================
          HOME PAGE
          ======================================== -->
@@ -1574,6 +1692,21 @@
               <p class="hero-note">
                 ✦ Send me your book link. I'll analyze the data before we even talk and tell you what I honestly see.
               </p>
+
+              <div class="hero-credentials">
+                <div class="hero-credentials-label">Trusted across</div>
+                <div class="hero-credentials-list">
+                  <span>Fiction</span>
+                  <span class="sep">·</span>
+                  <span>Non-Fiction</span>
+                  <span class="sep">·</span>
+                  <span>Children's &amp; YA</span>
+                  <span class="sep">·</span>
+                  <span>Poetry &amp; Memoir</span>
+                  <span class="sep">·</span>
+                  <span>Indie &amp; Small-Press</span>
+                </div>
+              </div>
             </div>
             
             <div class="hero-visual">
@@ -4585,6 +4718,11 @@
   <!-- Back to Top -->
   <button id="backToTop" aria-label="Back to top">↑</button>
 
+  <!-- Floating CTA -->
+  <a class="float-cta" id="floatCta" data-page="contact">
+    <span>✦</span><span class="label">Free Book Assessment</span>
+  </a>
+
   <!-- Form Styles -->
   <style>
     .form-group {
@@ -4869,6 +5007,19 @@
     backToTop.addEventListener('click', () => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+
+    // Floating CTA visibility
+    const floatCta = document.getElementById('floatCta');
+    function updateFloatCta() {
+      const shouldShow = window.scrollY > 400 && currentPage !== 'contact';
+      floatCta.classList.toggle('visible', shouldShow);
+    }
+    window.addEventListener('scroll', updateFloatCta, { passive: true });
+    const _origNavigate = navigateToPage;
+    navigateToPage = function(pageName) {
+      _origNavigate(pageName);
+      setTimeout(updateFloatCta, 450);
+    };
 
     // Contact Form
     const contactForm = document.getElementById('contactForm');
